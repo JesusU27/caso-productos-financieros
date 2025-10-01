@@ -1,0 +1,15 @@
+<configuration scan="true">
+    <!-- Variable que se puede sobreescribir desde application.properties -->
+    <springProperty scope="context" name="LOG_LEVEL_PATTERN" source="logging.pattern.level" default="%5p"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %5p [%thread] %logger{36} - %msg%n</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

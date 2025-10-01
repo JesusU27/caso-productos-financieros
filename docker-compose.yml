@@ -1,0 +1,31 @@
+version: '3.9'
+
+services:
+  bff-service:
+    build:
+      context: ./bff-service
+      dockerfile: Dockerfile
+    container_name: bff-service
+    ports:
+      - "8080:8080"
+    depends_on:
+      - client-service
+      - financial-products-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+      - CLIENT_SERVICE_URL=http://client-service:8082
+      - FINANCIAL_PRODUCTS_SERVICE_URL=http://financial-products-service:8081
+
+  client-service:
+    build:
+      context: ./client-service
+      dockerfile: Dockerfile
+    container_name: client-service
+
+
+  financial-products-service:
+    build:
+      context: ./financial-products-service
+      dockerfile: Dockerfile
+    container_name: financial-products-service
+
